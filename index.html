@@ -588,6 +588,23 @@
     padding-top: 16px;
     border-top: 1px solid var(--sv-line);
   }
+
+  /* iOS sticky :hover fix — touch tap leaves :hover until you tap elsewhere.
+     On devices without real hover, neutralise hover styles back to defaults. */
+  @media (hover: none) {
+    .chip:hover { border-color: var(--sv-line); color: var(--sv-text-dim); }
+    .chip.active:hover { background: var(--sv-cyan); border-color: var(--sv-cyan); color: #fff; }
+    .mode:hover { border-color: var(--sv-line); background: var(--sv-card); }
+    .mode:hover::before { opacity: 0; }
+    .mode.disabled:hover { border-color: var(--sv-line); background: var(--sv-card); }
+    .mode.disabled:hover::before { opacity: 0; }
+    .quit-btn:hover { background: transparent; border-color: var(--sv-line); color: var(--sv-text-dim); }
+    .opt:hover:not(:disabled) { border-color: var(--sv-line); background: var(--sv-card); }
+    .btn.primary:hover { background: var(--sv-cyan); }
+    .btn.warn:hover { background: var(--sv-warn-bg); }
+    .btn.ghost:hover { color: var(--sv-text-faint); }
+    .next-btn:hover { background: var(--sv-cyan); }
+  }
 </style>
 </head>
 <body>
